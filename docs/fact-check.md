@@ -231,6 +231,26 @@ header, typography.md app scale, feedback.md sources, SKILL.md tiers).
 | Token exports carried a stale version (1.3.0) not matching releases; now version-locked to the release | ⚠️ fixed | tokens.json meta; tokens.css header |
 | dashbord-only values that remain, all labeled [impl]: classic surfaces #1A1A1A/#242424 (system measures #1B1B1B), accent #D71A21 (canonical #D71921), radii 8/16/24 + 12/20/28, spacing 4/8/12/16/24/32, motion 140/280/400 + easings + press-scale 0.97, tracking 0.10/0.12/0.16/0.18em, app type scale, alert/row/chip metrics, scrub-tick + duck-and-ding patterns | 📌 impl by definition, labeled | tokens.md; components.md; feedback.md; tokens.json; tokens.css |
 
+## Icon rules audit (2026-11-28, icons.md)
+
+New `icons.md` codifies four icon tiers (outline system icons / 9×9
+dot-matrix status glyphs / 25×25 hero glyphs / NDot logotype), a
+what-icon-when decision table, construction and color rules, and the
+shipped-bug list. Verdicts:
+
+| Rule | Verdict | Source |
+|---|---|---|
+| Four-tier split: outline chrome vs dot-matrix status vs 25×25 hero vs NDot logotype-only | ✅ tier definitions impl; 25×25 = official Glyph Matrix dimension; NDot logotype-only = official brand rule | icons.md; components.md; fact-check brand rows |
+| QS/tile icon states invert (ON = white fill + black icon; OFF #1B1B1B dark / #D1D1D1 light) | ✅ measured | tokens.md measured matrix |
+| Circle icon chip #1C1C1C; light-mode active fill #1C1C1C + white icon | ✅ measured | tokens.md measured matrix |
+| OS 5 wallpaper-adaptive icon recolor on the home layer only (#D71921 → #1294D2 measured on blue wallpaper); app pages stay mono | ✅ measured | tokens.md measured notes |
+| Stroke 1.5–2.2, round caps, currentColor, never filled/multicolor, 24dp leading / 16–20dp inline | 📌 impl | components.md; icons.md |
+| 9×9 status glyphs + 25×25 hero glyphs built as complete-circle grid arrays, never mask/clip-path | 📌 impl (two shipped bugs motivate it) | components.md shipped-bug list |
+| Emoji are never icons | ✅ shipped-bug evidence | components.md shipped-bug list |
+| Status bar icons: "custom-designed system icons" with "more expressive animations" | ✅ official | OS 5.0 announcement (d/61730) |
+| Device physical events → Glyph rear-light via Glyph Developer Kit (API key) | ✅ official | nothing.tech Glyph Developer Kit pages |
+| Row touch target 44dp | ✅ measured (88px @2.0 rows) | tokens.md geometry |
+
 ## Two-point reference re-evaluation (2026-11-28)
 
 Requirement: every value that rests on dashbord alone now carries at least a

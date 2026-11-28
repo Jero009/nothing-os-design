@@ -1,6 +1,6 @@
 ---
 name: nothing-os-design
-version: 1.5.2
+version: 1.6.0
 author: Hermes Agent
 license: MIT
 description: "Use when styling Nothing OS-style apps: tokens, accents."
@@ -188,6 +188,13 @@ Full tables: `references/tokens.md`.
   announcement animations (≈120/200/280/400/440ms), radii/spacing anchored
   by the OS 5.0 announcement + device measurements, surfaces/red/type scale
   device-measured. press-scale 0.97 remains single-source [impl], flagged.
+- Icon rules (2026-11-28, `docs/icons.md`): four tiers — outline system icons
+  (24dp, 1.5–2.2 stroke, currentColor, never filled), 9×9 dot-matrix status
+  glyphs, 25×25 hero glyphs (Glyph Matrix dimension), NDot logotype (never
+  ship). Decision table: chrome/rows/tiles → outline; identity accents → 9×9;
+  hero faces → 25×25/Doto; device events → Glyph rear-light via GDK; emoji
+  never. States measured: QS ON tile = white fill + black icon; circle chip
+  #1C1C1C; OS 5 recolors icon accents on the home layer only.
 
 ## Components (summary — full spec in `references/components.md`)
 

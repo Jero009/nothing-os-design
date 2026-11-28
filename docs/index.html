@@ -136,6 +136,28 @@
   .svgi{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .wfoot{font-size:11.5px;color:var(--nt-text-dim);margin-top:12px;line-height:1.6}
 
+  /* ---------- icons ---------- */
+  .igrid{display:flex;gap:12px;flex-wrap:wrap}
+  .ibtn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:0;cursor:pointer;background:var(--nt-surface-2);color:var(--nt-text-dim);
+    transition:background var(--nt-motion-fast) var(--nt-ease-std), color var(--nt-motion-fast) var(--nt-ease-std),
+    transform var(--nt-motion-fast) var(--nt-ease-std)}
+  .ibtn:active{transform:scale(var(--nt-press-scale))}
+  .ibtn[aria-pressed="true"]{background:var(--nt-text);color:var(--nt-bg)}
+  .ibtn svg{width:20px;height:20px;display:block}
+  .ihrow{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:13px;
+    border-bottom:1px solid color-mix(in srgb, var(--nt-text) 4%, transparent)}
+  .ihrow .ic{width:24px;height:24px;color:var(--nt-text-dim);flex:none}
+  .ihrow .ic svg{width:24px;height:24px;display:block}
+  .ihrow small{color:var(--nt-text-dim);font-size:11px;margin-left:auto;text-align:right}
+  .dots9set{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
+  .dots9set figure{text-align:center}
+  .dots9set figcaption{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--nt-text-dim);margin-top:10px}
+  .hero25card{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .hero25{display:grid;grid-template-columns:repeat(25,7px);gap:2px;width:max-content}
+  .hero25 b{width:7px;height:7px;border-radius:50%}
+  .hero25 b.lit{background:var(--nt-text)}
+
   /* ---------- tokens ---------- */
   .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
   .swc{cursor:pointer;border:1px solid var(--nt-border);border-radius:var(--nt-radius-sm);overflow:hidden;background:var(--nt-surface)}
@@ -196,7 +218,7 @@
 <body>
 <header>
   <div class="bar">
-    <div class="brand"><b>NOTHING OS DESIGN</b> · MEASURED SPEC · v1.5.2</div>
+    <div class="brand"><b>NOTHING OS DESIGN</b> · MEASURED SPEC · v1.6.0</div>
     <div class="tgl" role="group" aria-label="Style">
       <button data-style="classic" aria-pressed="true">CLASSIC</button>
       <button data-style="os5" aria-pressed="false">OS 5</button>
@@ -211,6 +233,7 @@
   <nav class="tabs" role="tablist">
     <button role="tab" data-p="elements" aria-selected="true">Elements</button>
     <button role="tab" data-p="widgets" aria-selected="false">Widgets</button>
+    <button role="tab" data-p="icons" aria-selected="false">Icons</button>
     <button role="tab" data-p="tokens" aria-selected="false">Tokens</button>
     <button role="tab" data-p="type" aria-selected="false">Type</button>
     <button role="tab" data-p="feedback" aria-selected="false">Haptics &amp; Sound</button>
@@ -314,6 +337,69 @@
     <div class="foot-note">Classic panels are opaque exact-value (#1B1B1B / #F1F1F1), borderless. In OS 5 they turn translucent over the wallpaper (≈70% black scrim / ≈50% white wash) and gain exactly one hairline.</div>
   </section>
 
+  <!-- ============ ICONS ============ -->
+  <section class="panel" id="p-icons">
+    <p class="lead">Four icon tiers, each with one job: <b>outline system icons</b> (24dp stroke,
+    currentColor) for chrome and controls, <b>9×9 dot-matrix</b> status glyphs for mechanical
+    identity moments, <b>25×25</b> hero glyphs (the Glyph Matrix dimension) for hero faces, and the
+    logotype — Nothing's own, never shipped by apps. <b>Emoji are never icons</b>: unicode symbols
+    render as platform emoji. Full rules: <a
+    href="https://github.com/Jero009/nothing-os-design/blob/main/docs/icons.md">icons.md</a>.</p>
+
+    <div class="k">Tier 1 — outline system icons · 24dp grid · 1.5–2.2 stroke · round caps · currentColor [impl]</div>
+    <div class="igrid" id="igrid"></div>
+    <div class="foot-note">tap to toggle — ON = inverted circle chip, the measured QS state: white fill,
+    black icon, never colored (dark); light mode runs the inverted hierarchy (#1C1C1C fill, white icon).</div>
+
+    <div class="k">Row usage — leading 24dp icon, 44dp row target (measured row height)</div>
+    <div class="card">
+      <div class="ihrow"><span class="ic"><svg class="svgi" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6M10.5 19a1.8 1.8 0 0 0 3 0"/></svg></span>Notifications<small>dim ink when inactive</small></div>
+      <div class="ihrow"><span class="ic"><svg class="svgi" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 2.5M9.5 2.5h5"/></svg></span>Timers<small>outline, 1.5–2.2 stroke</small></div>
+      <div class="ihrow"><span class="ic"><svg class="svgi" viewBox="0 0 24 24"><path d="M4.5 12.5 10 18 19.5 7"/></svg></span>Completed<small>same stroke family as the tier</small></div>
+    </div>
+
+    <div class="k">Tier 2 — 9×9 dot-matrix status glyphs · every dot a complete circle [impl]</div>
+    <div class="dots9set" id="dots9set"></div>
+    <div class="foot-note">built from grid arrays — never mask/clip-path (it clips dots into partial circles);
+    dot punctuation (· : …) comes from the same round-dot unit, slightly smaller.</div>
+
+    <div class="k">Tier 3 — 25×25 hero glyph · the Glyph Matrix dimension, generated from a geometric function</div>
+    <div class="card hero25card">
+      <div class="hero25" id="hero25"></div>
+      <div style="max-width:340px"><div class="foot-note">lit cells = distance-band test from the center
+      (9.2 ≤ r ≤ 11.2 units) — generated, not hand-drawn; the circle comes from the geometry, not from
+      clipping. This is the tier that mirrors the rear Glyph Matrix [official dimension].</div></div>
+    </div>
+
+    <div class="k">Decision table — what icon when</div>
+    <div class="card" style="overflow:auto">
+      <table class="dec">
+        <tr><th>Moment</th><th>Tier</th><th>Note</th></tr>
+        <tr><td>Row / list leading icon</td><td>Outline 24dp</td><td class="no">monochrome, dim when inactive</td></tr>
+        <tr><td>QS / toggle tile icon</td><td>Outline</td><td>ON tile inverts: white fill, black icon [measured]</td></tr>
+        <tr><td>Status / identity accent</td><td>Dot-matrix 9×9</td><td>mechanical steps() pulse</td></tr>
+        <tr><td>Hero face (widget clock, timer)</td><td>Dot-matrix 25×25 / Doto</td><td>hero display only in OS 5</td></tr>
+        <tr><td>Device physical event</td><td>Glyph rear-light</td><td class="no">via Glyph Developer Kit [official] — API key required</td></tr>
+        <tr><td>Logotype</td><td>NDot 55</td><td class="no">Nothing's own — apps never ship a logotype tier</td></tr>
+        <tr><td>Anything as a unicode symbol</td><td class="yes">never</td><td>renders as platform emoji</td></tr>
+      </table>
+      <div class="foot-note">Color: icons are monochrome and invert with the surface. Signal red lives in an
+      icon only as the recording-light budget (live / recording / sync / error), 0–2 per screen. OS 5
+      wallpaper-adaptive hues recolor icon accents on the home layer only — measured #D71921 → #1294D2 on a
+      blue wallpaper; app pages stay mono + red signal.</div>
+    </div>
+
+    <div class="k">Never — each of these really shipped as a bug</div>
+    <div class="card">
+      <table class="dec">
+        <tr><td>Unicode symbols as icons</td><td>platform emoji, colored + filled</td></tr>
+        <tr><td>Android ARGB literal in CSS (#1FFFFFFF)</td><td>parses RRGGBBAA → opaque cyan</td></tr>
+        <tr><td>mask / clip-path dot grids</td><td>clips dots into partial circles</td></tr>
+        <tr><td>Framework drop-shadow under a borderless toolbar</td><td>grey band on true black</td></tr>
+      </table>
+    </div>
+  </section>
+
   <!-- ============ TOKENS ============ -->
   <section class="panel" id="p-tokens">
     <p class="lead">Click a swatch to copy its hex. Full tables in
@@ -334,7 +420,7 @@
       <div><div class="rb" style="border-radius:20px"></div><small>OS md 20</small></div>
       <div><div class="rb" style="border-radius:28px"></div><small>OS lg 28</small></div>
     </div>
-    <div class="k">Motion [impl] — 140 / 280 / 400 ms, decel entrance, no bounce (reduced-motion respected)</div>
+    <div class="k">Motion [impl] — 140 / 280 / 400 ms · measured OS transitions ≈120 / 200 / 280 / 400 / 440 ms [official-measured]</div>
     <div class="row">
       <button class="btn btn-g" data-ms="140">PLAY 140MS</button>
       <button class="btn btn-g" data-ms="280">PLAY 280MS</button>
@@ -342,6 +428,10 @@
       <div id="mdot" style="width:12px;height:12px;border-radius:50%;background:var(--nt-text)"></div>
       <span class="foot-note" id="mtxt">press a button — one dot, transform+opacity only</span>
     </div>
+    <div class="foot-note">Two-point sourcing: the easings are Material's standard platform curves [official
+    Android], and Nothing's own OS 5.0 announcement animations frame-time to ≈120 / 200 / 280 / 400 / 440 ms
+    transitions (40 ms GIF quantization). The impl tiers sit within ~±10% of the measured OS transitions;
+    press-scale 0.97 is the one single-source [impl] value.</div>
     <div class="k">Accent decision table — the part everyone gets wrong</div>
     <div class="card" style="overflow:auto">
       <table class="dec">
@@ -378,6 +468,26 @@
       <div class="hero-doto">82%</div>
       <div class="foot-note">Doto weight rule: ≈400–500 keeps dots separate and round;
       heavy weights smear them together. In OS 5, Doto is never a metric tile — hero display only.</div></div>
+
+    <div class="k">Measured OS 5 system-UI scale — device pass 2026-11-14 + multi-device cross-check 2026-11-28 [measured]</div>
+    <div class="card" style="overflow:auto">
+      <table class="dec">
+        <tr><th>Role</th><th>Ink measured</th><th>Est. size</th></tr>
+        <tr><td>Page serif title (top level)</td><td>'M'/'S' cap 45px @720</td><td>≈31–32sp</td></tr>
+        <tr><td>Sub-page serif title</td><td>'M' cap 32px @720</td><td>≈22sp (first pass mis-read the x-height as 24px)</td></tr>
+        <tr><td>List row label</td><td>cap 18–20px @720</td><td>≈13–14sp</td></tr>
+        <tr><td>Card title</td><td>cap 17px @720</td><td>≈12sp — below row labels</td></tr>
+        <tr><td>QS clock</td><td>digits 24px @720, weight ≈600</td><td>≈17sp — chunky is weight, not size</td></tr>
+        <tr><td>QS date (dim)</td><td>asc 19px @720</td><td>≈13sp</td></tr>
+        <tr><td>QS tile label</td><td>cap 16–18px @720</td><td>≈12sp (compact shade layout)</td></tr>
+        <tr><td>Status-bar clock</td><td>16px @720</td><td>≈11sp — varies per device (21–36px raw across 4 devices)</td></tr>
+        <tr><td>Fine print (dim)</td><td>14px @720</td><td>≈10sp</td></tr>
+      </table>
+      <div class="foot-note">Absolute sp carries ±10–15% while the 720-device's density stays unverified;
+      the role hierarchy (title > row label > tile label > fine print) reproduces on every device measured.
+      Status clocks are device-specific — don't copy one number. Serif titles measure ≈0 tracking.
+      Full table + method: typography.md.</div>
+    </div>
   </section>
 
   <!-- ============ FEEDBACK ============ -->
@@ -414,7 +524,8 @@
     the source of truth. Every claim is audited in fact-check.md.</p>
     <div class="docs">
       <a class="card2" href="https://github.com/Jero009/nothing-os-design/blob/main/docs/tokens.md"><b>Tokens</b><span>Brand palette, dark/light, OS 5 deltas, 2×2 style×mode matrix, accent decision table.</span></a>
-      <a class="card2" href="https://github.com/Jero009/nothing-os-design/blob/main/docs/typography.md"><b>Typography</b><span>Font roles, type scale, Nothing's official NType82/NDot specs, OFL stand-ins.</span></a>
+      <a class="card2" href="https://github.com/Jero009/nothing-os-design/blob/main/docs/typography.md"><b>Typography</b><span>Font roles, device-measured OS 5 system-UI scale (multi-device cross-check), Nothing's official NType82/NDot specs, OFL stand-ins.</span></a>
+      <a class="card2" href="https://github.com/Jero009/nothing-os-design/blob/main/docs/icons.md"><b>Icons</b><span>Four tiers — outline system icons, 9×9 status glyphs, 25×25 hero glyphs, logotype — decision table, construction rules, shipped-bug list.</span></a>
       <a class="card2" href="https://github.com/Jero009/nothing-os-design/blob/main/docs/components.md"><b>Components</b><span>Buttons, switches, chips, dot-matrix icons, media-player patterns, motion, a11y.</span></a>
       <a class="card2" href="https://github.com/Jero009/nothing-os-design/blob/main/docs/feedback.md"><b>Haptics &amp; sound</b><span>Platform APIs, vocabulary, alarm-only sound, Glyph Developer Kit.</span></a>
       <a class="card2" href="https://github.com/Jero009/nothing-os-design/blob/main/docs/third-party-case-studies.md"><b>Case study</b><span>MissingCore/Music cross-checked value by value.</span></a>
@@ -426,7 +537,7 @@
     marks belong to their owner. No Nothing proprietary assets (NDot, NType, Lettera, icon
     artwork) are included — only open-licensed stand-ins are recommended. Spec is MIT ·
     feedback via <a style="color:var(--nt-text)" href="https://github.com/Jero009/nothing-os-design/discussions">GitHub Discussions</a> ·
-    cite a release: <a style="color:var(--nt-text)" href="https://github.com/Jero009/nothing-os-design/releases">v1.3.0</a></div>
+    cite a release: <a style="color:var(--nt-text)" href="https://github.com/Jero009/nothing-os-design/releases">v1.6.0</a></div>
   </section>
 </main>
 <script>
@@ -583,6 +694,89 @@
     if (c === 'X') b.className = 'lit';
     g.appendChild(b);
   });
+
+  /* ---- icons panel: outline toggle set, 9x9 status glyphs, 25x25 hero ring ---- */
+  var ICONS = [
+    ['Wi-Fi',     '<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor" stroke="none"/>'],
+    ['Torch',     '<path d="M9 2h6v3.5L13 9v11a1 1 0 0 1-1 1h0a1 1 0 0 1-1-1V9L9 5.5z"/>'],
+    ['Bluetooth', '<path d="M6.5 6.5 17.5 17.5 12 22V2l5.5 5.5-11 11"/>'],
+    ['Send',      '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>'],
+    ['Timer',     '<circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 2.5M9.5 2.5h5"/>'],
+    ['Bell',      '<path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6M10.5 19a1.8 1.8 0 0 0 3 0"/>'],
+    ['Done',      '<path d="M4.5 12.5 10 18 19.5 7"/>'],
+    ['Close',     '<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>']
+  ];
+  var ig = document.getElementById('igrid');
+  ICONS.forEach(function(ic){
+    var b = document.createElement('button');
+    b.className = 'ibtn';
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', ic[0]);
+    b.innerHTML = '<svg class="svgi" viewBox="0 0 24 24">' + ic[1] + '</svg>';
+    b.addEventListener('click', function(){
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    });
+    ig.appendChild(b);
+  });
+
+  function buildDots(hostId, caption, rows){
+    var host = document.getElementById(hostId);
+    var fig = document.createElement('figure');
+    var grid = document.createElement('div');
+    grid.className = 'dots9';
+    rows.join('').split('').forEach(function(c){
+      var b = document.createElement('b');
+      if (c === 'X') b.className = 'lit';
+      grid.appendChild(b);
+    });
+    var cap = document.createElement('figcaption');
+    cap.textContent = caption;
+    fig.appendChild(grid); fig.appendChild(cap);
+    host.appendChild(fig);
+  }
+  buildDots('dots9set', 'done', [
+    '........',
+    '......XX',
+    '.....XX.',
+    'X...XX..',
+    'XX.XX...',
+    '.XXX....',
+    '.XX.....',
+    '........',
+    '........']);
+  buildDots('dots9set', 'sync ring', [
+    '..XXXX..',
+    '.XX..XX.',
+    '.X....X.',
+    'X......X',
+    'X......X',
+    '.X....X.',
+    '.XX..XX.',
+    '..XXXX..',
+    '........']);
+  buildDots('dots9set', 'live dot', [
+    '........',
+    '........',
+    '........',
+    '....X...',
+    '....X...',
+    '........',
+    '........',
+    '........',
+    '........']);
+
+  /* 25x25 hero glyph: lit = distance-band test from center (generated, not drawn) */
+  var h25 = document.getElementById('hero25');
+  var HALF = 12;
+  for (var r = 0; r < 25; r++){
+    for (var c = 0; c < 25; c++){
+      var cell = document.createElement('b');
+      var d = Math.sqrt((r - HALF) * (r - HALF) + (c - HALF) * (c - HALF));
+      if (d >= 9.2 && d <= 11.2) cell.className = 'lit';
+      h25.appendChild(cell);
+    }
+  }
+
 
   /* ---- copyable swatches ---- */
   function swatch(host, name, hex){

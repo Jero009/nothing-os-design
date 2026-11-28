@@ -82,6 +82,8 @@ VALUES, never literals in components.
 - **Icons are never unicode glyphs.** Symbol characters (⏮ ⏭ ✕ ◎ ❚❚) render
   as platform **emoji** — colored, filled, font-dependent. Icons are inline
   SVG (stroke ≈1.5–2.2, round caps, currentColor) or true dot-grids.
+- Full icon rules — the four tiers, what icon when, states, sizes — live in
+  [`icons.md`](icons.md); this file keeps only the construction basics.
 
 ## Dot-matrix iconography
 
