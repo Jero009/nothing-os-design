@@ -1,9 +1,9 @@
 ---
 name: nothing-os-design
-version: 1.6.1
+version: 1.7.0
 author: Hermes Agent
 license: MIT
-description: "Use when styling Nothing OS-style apps: tokens, accents."
+description: "Use when building or styling Nothing OS-style apps or themes: tokens, typography, icon rules, components, motion, haptics."
 metadata:
   hermes:
     tags: [design-system, nothing-os, theme, typography, accent]
@@ -52,6 +52,10 @@ vibe-nothing-ui-design` (SPEC/DESIGN) for dot-icon and accent-scarcity rules;
   cross-confirmed.
 - Nothing's own faces (NDot 55/57, NType 82, Lettera Mono LL) and icon artwork
   are **proprietary brand assets — never ship them**. Use the OFL stand-ins.
+- Two-point sourcing (2026-11-28): no load-bearing value rests on one
+  implementation alone — every token area carries an official statement or a
+  device measurement as its second point. press-scale 0.97 is the one
+  flagged single-source [impl].
 
 ## Core vision (all styles)
 
@@ -145,19 +149,20 @@ chrome.
 (`#FFD700`, dark-mode-safe), green = positive (`rgb(34,197,94)`; darkened in
 light mode). They never paint navigation, cards, or decoration.
 
-Full tables: `references/tokens.md`.
+Full tables: `references/tokens.md`; anchor notes live in the token rows and
+in `references/fact-check.md` ("Two-point reference re-evaluation").
 
 ## Surfaces, spacing, motion (shared) [impl]
 
 - Spacing scale 4 / 8 / 12 / 16 / 24 / 32 px; cards pad 16, page gutters 16
   (24 on ≥600px), section gaps 24–32; max content width 760px. Anchors:
-  measured OS side margins 14dp, group gap 13dp, rows 44dp (repo tokens.md).
+  measured OS side margins 14dp, group gap 13dp, rows 44dp (references/tokens.md).
 - Motion: 140 / 280 / 400 ms; entrances `cubic-bezier(0.2,0,0,1)`, standard
   `cubic-bezier(0.4,0,0.2,1)`; animate transform/opacity only; press feedback
   = scale 0.97; hover = opacity drop, never color change; global
   `prefers-reduced-motion` handling. Anchors: the curves are Material's
   standard platform curves, and Nothing's own OS 5.0 announcement animations
-  frame-time to ≈120/200/280/400/440ms transitions (repo fact-check).
+  frame-time to ≈120/200/280/400/440ms transitions (references/fact-check.md).
 - OS 5 frost: `backdrop-filter: blur(24px) saturate(1.4)` over
   `rgba(20,20,20,.66)` (dark) / `rgba(255,255,255,.72)` (light) + one hairline
   border (white 10% / black 8%). Floating overlays use the SOLID fallback
@@ -181,14 +186,14 @@ Full tables: `references/tokens.md`.
   ≈18–22sp ('M' cap 32px on the 720-device — the first pass mis-read the
   x-height as the cap), row labels ≈13sp, body ≈13–15sp; card titles sit below row-label
   size; status-clock size varies per device. Full table:
-  `docs/typography.md` (repo) — treat absolute sp as ±10–15% on devices
+  `references/typography.md` — treat absolute sp as ±10–15% on devices
   without a density readout.
 - Two-point sourcing (2026-11-28): every token area carries ≥2 reference
   points, ≥1 official/measured — motion frame-timed from Nothing's own
   announcement animations (≈120/200/280/400/440ms), radii/spacing anchored
   by the OS 5.0 announcement + device measurements, surfaces/red/type scale
   device-measured. press-scale 0.97 remains single-source [impl], flagged.
-- Icon rules (2026-11-28, `docs/icons.md`): four tiers — outline system icons
+- Icon rules (2026-11-28, `references/icons.md`): four tiers — outline system icons
   (24dp, 1.5–2.2 stroke, currentColor, never filled), 9×9 dot-matrix status
   glyphs, 25×25 hero glyphs (Glyph Matrix dimension), NDot logotype (never
   ship). Decision table: chrome/rows/tiles → outline; identity accents → 9×9;
