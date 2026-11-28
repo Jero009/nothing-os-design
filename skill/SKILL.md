@@ -1,6 +1,6 @@
 ---
 name: nothing-os-design
-version: 1.7.0
+version: 1.7.1
 author: Hermes Agent
 license: MIT
 description: "Use when building or styling Nothing OS-style apps or themes: tokens, typography, icon rules, components, motion, haptics."
@@ -22,6 +22,11 @@ philosophy, and the OS 5 direction. Full claim-by-claim audit with sources:
 
 ## When to use
 
+- **First, ask which style is the default: Classic or OS 5.** It changes the
+  base tokens (fonts, radii, card material) and every component's look.
+  Don't assume OS 5 just because it's newer — Classic is the long-standing
+  Nothing look and many apps ship it as the default. Once answered, set the
+  default `style` axis and build the other as the toggle.
 - Bootstrapping a NEW app or theme that should wear the Nothing look.
 - Styling, reviewing, or extending pages/components/widgets in a themed app.
 - Accent-color picker / theme-switcher / dark-light work.
@@ -116,7 +121,9 @@ with a glyph or position.
 Nothing OS 5.0 ships OS 5 as an *additional style alongside the classic
 theme* [official], not a replacement. Apps mirror this with a two-axis theme:
 `mode` (dark/light) × `style` (classic/os5), implemented as pure token swaps
-so no page knows the active skin.
+so no page knows the active skin. Which of the two is the DEFAULT is a
+product decision — ask the owner before building; ship the other as the
+toggle.
 
 | | Classic (Nothing OS ≤4) | Nothing OS 5 |
 |---|---|---|
