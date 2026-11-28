@@ -264,12 +264,16 @@ Corrections made in this pass:
 
 ## Privacy pass (2026-11-28, screenshots)
 
-OCR + visual sweep of every committed screenshot. Removed 13 files: nine
-own-device shots (all seven home-screen shots — personal wallpaper/photos;
-one QS shot carrying the owner's Wi-Fi name, device label and carrier; two
-uncited shots) and four community captures carrying the posting user's name
-and personal device list. Cited evidence files (settings, qs, headphones-nc,
-devcheck density shot, Phone 3a/2a system shots, Nothing X emulator capture)
-audited clean of names/Wi-Fi and retained. Full-name attribution in
-LICENSE/README replaced with the public handle. Note: removed files remain
-in older git history/releases; current tree and Pages are clean.
+OCR + visual sweep of every committed screenshot, then a second pass with
+owner-identified files. Removed 17 files in total: nine own-device shots
+(all seven home-screen shots — personal wallpaper/photos; one QS shot
+carrying the owner's Wi-Fi name, device label and carrier; two uncited
+shots), four community captures carrying the posting user's name and
+personal device list, and — identified by the owner after the automated
+sweep — both settings shots and both Theme & Style shots. Cited evidence
+files that audited clean remain (qs, headphones-nc/light, devcheck density
+shot, Phone 3a/2a system shots, Nothing X emulator capture); every measured
+value in typography.md/tokens.md stands — only the raw captures are gone.
+Full-name attribution in LICENSE/README replaced with the public handle.
+Current tree and Pages are clean; history was rewritten in the same pass to
+drop the removed files and the legal name everywhere (see the release note).

@@ -62,7 +62,10 @@ Density 2.0 assumed (720px = 360dp — corroborated by 88px settings rows
 = 44dp). sp estimates = cap height ÷ 2 ÷ 0.715 (Geist cap ratio, rendered
 from the OFL font file) rounded to the nearest common Android step, ±1sp.
 The serif title faces are proprietary, so their sp equivalence assumes
-cap ≈ 0.70em and is approximate.
+cap ≈ 0.70em and is approximate. (The settings and theme-style source
+shots were later removed from the repo for privacy — owner-identifying
+content — after these measurements were taken; the values stand. See
+fact-check "Privacy pass".)
 
 | Role | Measured text (shot) | Ink measured | px | Est. size |
 |---|---|---|---|---|
