@@ -133,7 +133,10 @@ by contrast; danger stays red even when the expression accent is another hue.
 
 Pixel-measured from OS 5 screenshots (720×1600 scale; ≈2 px/dp on a
 1080-class panel — treat dp as ±15%). Source: on-device screenshots shared by
-the user; PNG compression shifts colors ±1–2 bits.
+the user; PNG compression shifts colors ±1–2 bits. The raw shots have since
+been pruned from the repo for privacy (home-screen shots carried personal
+wallpaper/photos; one QS shot carried the owner's Wi-Fi and device names) —
+the measured values below stand; the raw captures are no longer distributed.
 
 **Theme context:** the device was running the OS 5 **"Translucent" style as
 the active system theme for every screenshot** — including Settings, QS and

@@ -1,6 +1,6 @@
 ---
 name: nothing-os-design
-version: 1.5.0
+version: 1.5.1
 author: Hermes Agent
 license: MIT
 description: "Use when styling Nothing OS-style apps: tokens, accents."

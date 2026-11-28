@@ -25,14 +25,18 @@ Rules observed here (mirror of the repo's source discipline):
 | community-phone3-devcheck-display.png | Phone (3) | 1260×2800 | [post 305820](https://nothing.community/d/61730/305820) — [CDN](https://cdn.nothing.community/2026-08-30/1788079409-807011-screenshot-20260830-141214.png) |
 | community-phone3-beta-dialog-dark.png | Phone (3) | 1260×2800 | [post 303996](https://nothing.community/d/61730/303996) — [CDN](https://cdn.nothing.community/2026-08-26/1787735930-802734-screenshot-20260826-122022.png) |
 | community-phone3-apps-unverified-dark.png | Phone (3) | 1260×2671 | [post 304564](https://nothing.community/d/61730/304564) — [CDN](https://cdn.nothing.community/2026-08-26/1787756634-597164-screenshot-20260826-203145.png) |
-| community-phone3a-quickshare.png | Phone (3a) | 1080×2392 | [post 303998](https://nothing.community/d/61730/303998) — [CDN](https://cdn.nothing.community/2026-08-26/1787735933-793314-screenshot-20260826-111445.png) |
 | community-phone3a-system-services.png | Phone (3a) | 1080×2392 | [post 305014](https://nothing.community/d/61730/305014) — [CDN](https://cdn.nothing.community/2026-08-27/1787830620-626168-screenshot-20260827-133641.png) |
 | community-phone3a-app-info.png | Phone (3a) | 1080×2392 | [post 305041](https://nothing.community/d/61730/305041) — [CDN](https://cdn.nothing.community/2026-08-27/1787833672-351825-screenshot-20260827-142706.png) |
 | community-phone3a-qs-light.png | Phone (3a) | 1080×2392 | [post 306556](https://nothing.community/d/61730/306556) — [CDN](https://cdn.nothing.community/2026-09-02/1788334318-439966-screenshot-20260902-124829-1.png) |
-| community-phone3a-qs-bt-popup.png | Phone (3a) | 1080×2392 | [post 306556](https://nothing.community/d/61730/306556) — [CDN](https://cdn.nothing.community/2026-09-02/1788334373-202339-screenshot-20260902-124843.png) |
-| community-phone3a-notifshade-light.png | Phone (3a) | 1080×2392 | [post 306556](https://nothing.community/d/61730/306556) — [CDN](https://cdn.nothing.community/2026-09-02/1788334645-511246-screenshot-20260902-125817.png) |
-| community-phone3a-lockscreen-dark.png | Phone (3a) | 1080×2392 | [post 304993](https://nothing.community/d/61730/304993) — [CDN](https://cdn.nothing.community/2026-08-27/1787824761-840510-screenshot-20260827-115852.png) |
 | community-phone2a-beta-ota-dark.png | Phone (2a) | 1084×2412 | [post 310876](https://nothing.community/d/61730/310876) — [CDN](https://cdn.nothing.community/2026-09-23/1790132844-548342-screenshot-20260923-083706.png) |
+
+Privacy note (2026-11-28): four of the community captures were removed
+after review — the Bluetooth connect popup and notification shade carried
+the posting user's name and personal device list, and the lock screen and
+Quick Share shots carried no unique measurement value. Their measured values
+remain in typography.md/fact-check.md. The originals stay on the public
+forum at the post links above. Remaining shots may show that user's mobile
+carrier in the status bar.
 
 Device identifications: Phone (3) — About/DevCheck pages in the same poster's
 set show "Nothing Phone (3)" and DevCheck reports 1260×2800 @ 458 dpi

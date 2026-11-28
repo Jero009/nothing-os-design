@@ -261,3 +261,15 @@ Corrections made in this pass:
 - Anchors added to tokens.md token rows, components.md Motion, tokens.json
   (`anchors` fields), and the site's unlabeled [impl] values (previous
   section).
+
+## Privacy pass (2026-11-28, screenshots)
+
+OCR + visual sweep of every committed screenshot. Removed 13 files: nine
+own-device shots (all seven home-screen shots — personal wallpaper/photos;
+one QS shot carrying the owner's Wi-Fi name, device label and carrier; two
+uncited shots) and four community captures carrying the posting user's name
+and personal device list. Cited evidence files (settings, qs, headphones-nc,
+devcheck density shot, Phone 3a/2a system shots, Nothing X emulator capture)
+audited clean of names/Wi-Fi and retained. Full-name attribution in
+LICENSE/README replaced with the public handle. Note: removed files remain
+in older git history/releases; current tree and Pages are clean.
