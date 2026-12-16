@@ -94,10 +94,23 @@ navigation** pattern:
   a color. Never accent-fill the knob.
 - **Motion**: the knob slides between slots — 280ms standard curve
   (`cubic-bezier(0.4,0,0.2,1)`), transform only; icons crossfade opacity
-  140ms. Press feedback = scale 0.97 on the target item.
+  140ms. Mid-travel the knob stretches ~1.3–1.5× width (the selected icon
+  rides inside it) and settles back — measured from Nothing X. Press
+  feedback = scale 0.97 on the target item.
 - This replaces a standard tab bar on main pages that have a hero zone; apps
   may keep a normal header tab strip on secondary/settings pages.
 - Haptic: CLICK tick on selection change (see feedback.md).
+
+### Page switch (pill navigation) [measured — Nothing X]
+
+- The page body **crossfades IN PLACE**: the new page fades in over the old,
+  ~200ms — both are superimposed for a frame or two. NO horizontal slide,
+  no zoom, no parallax push.
+- Chrome persists: the pinned header and the pill nav do NOT fade — only the
+  page body crossfades beneath them.
+- The knob slides to the new slot simultaneously (see Motion above), the
+  selected icon riding inside it.
+- Scroll position resets to top for the incoming page.
 
 ## Scroll behavior (measured, both recordings)
 
@@ -121,8 +134,11 @@ navigation** pattern:
 |---|---|---|
 | Glyph hero | discrete pattern morph, 2–3s hold | 140ms per dot flip, steps |
 | Device hero | static; crossfade on state change | 280ms, opacity |
+| Page body switch (pill nav) | crossfade in place, chrome persists | 200ms |
+| Pill nav knob | slide + mid-travel stretch (~1.4×) | 280ms standard |
+| Segment thumb | slide to new slot (never repaint) | 280ms standard |
+| Radio ring | pop scale 0.8→1 | 140ms entrance curve |
 | Cards entering | fade + 6px rise (standard entrance) | 280ms entrance curve |
-| Pill nav knob | slide between slots | 280ms standard |
 | Toggles/mode buttons | knob slide / inversion | 200ms |
 
 All motion respects the global rules: transform + opacity only, no springs,

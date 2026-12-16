@@ -59,8 +59,26 @@ VALUES, never literals in components.
   may pick up accent text.
 - Selected item in an action sheet/select list: accent text + weight 600, or
   inverted fill — one treatment app-wide.
-- Segment pills: container = tile bg, pill radius, padding 6; selected
-  segment inverts (accent in the dashbord variant); min-height 34 (compact 30).
+- Segment pills: container = tile bg, pill radius, padding 6; selected segment
+  inverts (accent in the dashbord variant); min-height 34 (compact 30).
+  ⚠️ **The inversion is a SLIDING THUMB, not a repaint.** A solid ink-inverted
+  pill physically slides from the old slot to the new one (280ms standard
+  curve, transform only) while the labels re-color. An instant fill-swap is
+  THE most-forgotten detail in third-party Nothing-style UIs — a segment
+  whose selection doesn't visibly move reads as broken. Same rule as the
+  bottom-nav knob and the switch: in Nothing, selection MOVES.
+
+### Radio rows (press-action pickers) [measured — Nothing X]
+
+- Full-width row cards: radius md, padding 14–16, ~8dp gap, label 14–15px
+  left. The whole row is the hit target.
+- Unselected: 20dp circle, 2px outline at ink ~30%.
+- Selected: same circle becomes an ink DONUT — border grows to ~7px solid
+  ink (white dark / black light), center stays the card background. Never
+  accent red. Exactly one selected per group.
+- Selection change: the new ring POPS — scale 0.8 → 1, 140ms entrance curve
+  — while the old ring shrinks back to the 2px outline. Ink flips, nothing
+  slides.
 
 ## Chips & status
 
