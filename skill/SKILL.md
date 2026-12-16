@@ -213,7 +213,9 @@ in `references/fact-check.md` ("Two-point reference re-evaluation").
 Buttons invert (primary = white fill/black text; destructive = solid red;
 cancel = ghost hairline), cards are borderless in classic / one hairline in
 OS 5, dot icons are true 9×9 grids of complete circles (never mask-clipped),
-line icons are 24dp outlined 1.5-stroke monochrome.
+line icons are 24dp outlined 1.5-stroke monochrome. Main-page layout (hero +
+grid + pill nav + home-as-hub rule, measured from Nothing X):
+[`references/main-pages.md`](references/main-pages.md).
 
 ## Haptics & sound (summary — full spec in `references/feedback.md`)
 
