@@ -99,6 +99,22 @@ navigation** pattern:
   may keep a normal header tab strip on secondary/settings pages.
 - Haptic: CLICK tick on selection change (see feedback.md).
 
+## Scroll behavior (measured, both recordings)
+
+- **Page header is pinned**: title + top-right actions stay fixed; content
+  scrolls beneath on the black background (no shadow band — the bg is the
+  mask). Native `position: sticky; top: 0` with the page background fill.
+- **Hero, readouts, name: normal document flow.** They scroll away with the
+  content. Measured: NO parallax, NO pinning, NO scroll-linked fade on the
+  device render or glyph hero. Don't add one — the render's stillness is the
+  look.
+- **The tab strip (4-bar pill) belongs to the hero block** — it scrolls away
+  with the hero, never sticks.
+- **The pill bottom nav is pinned**: visible at the same position in every
+  frame; cards scroll underneath it. The scroll container carries bottom
+  padding ≈ nav height + 16dp so the last card clears the pill.
+- Overscroll: plain black edge — no stretch/glow effects measured.
+
 ## Motion summary for main pages
 
 | Element | Animation | Curve / duration |
@@ -133,8 +149,8 @@ else for that domain:
   the only settings preview the home page gets.
 - Navigation is push-style: sub-page slides in (280ms entrance), back returns
   without state loss; the pill navigation is not rendered on sub-pages —
-  back is the only exit (Nothing X behavior) or the pill hides on scroll,
-  pick one app-wide.
+  or the pill hides on scroll — measured: the pill is pinned (see Scroll
+  behavior); a sub-page keeps back as the only exit (Nothing X behavior).
 
 Sub-pages reuse this whole document: hero (treatment for the domain), grid,
 cards — just scoped to one domain.
